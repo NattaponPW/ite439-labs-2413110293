@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: Nattapon  รหัสนักศึกษา: 2413110293
 // ============================================================
 //
 // วิธีทำ
@@ -45,7 +45,9 @@ void main() {
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
   // TODO: เขียนโค้ดตรงนี้
-  return '';
+
+  final BMI = weight / (height * height);
+  return '${BMI.toStringAsFixed(2)}';
 }
 
 // ------------------------------------------------------------
@@ -60,17 +62,21 @@ String bmi(double weight, double height) {
 // ------------------------------------------------------------
 String average(List<int> numbers) {
   // TODO
-  return '';
+  final avg = numbers.reduce((a, b) => a + b) / numbers.length;
+ 
+  return '${avg.toStringAsFixed(2)}';
 }
 
 int highest(List<int> numbers) {
   // TODO
-  return 0;
+  final highest = numbers.reduce((a, b) => a > b ? a : b);
+  return highest;
 }
 
 int lowest(List<int> numbers) {
   // TODO
-  return 0;
+  final lowest = numbers.reduce((a, b) => a < b ? a : b);
+  return lowest;
 }
 
 // ------------------------------------------------------------
@@ -92,7 +98,9 @@ const List<Map<String, dynamic>> students = [
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
   // TODO
-  return [];
+  final topStudents = list.where((s) => (s['score'] as int) >= 80).map((s) => s['name'] as String).toList();
+
+  return topStudents;
 }
 
 // ------------------------------------------------------------
