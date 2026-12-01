@@ -126,6 +126,7 @@ class Product {
 class Book extends Product {
   // TODO ข้อ 3
     final String author;
+    
 
   Book({
     required super.id,
@@ -134,6 +135,5 @@ class Book extends Product {
     super.stock,
     required this.author,
   });
-
 }
 
